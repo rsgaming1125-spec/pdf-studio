@@ -1244,7 +1244,7 @@ footer{color:#9691a2}
 :root{--bg:#f6f5ff;--panel:rgba(255,255,255,.76);--ink:#24243d;--muted:#77758e;--line:rgba(151,143,190,.22);--accent:#7956d8;--accent2:#f0eaff;--shadow:0 18px 55px rgba(48,38,103,.11);--radius:24px}
 html{background:#f6f5ff;scroll-behavior:smooth}
 body{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 12% 7%,rgba(145,126,255,.2),transparent 38%),radial-gradient(ellipse at 90% 45%,rgba(76,221,202,.16),transparent 36%),linear-gradient(145deg,#f6f4ff,#f0f5ff 52%,#fbf5ff);color:var(--ink)}
-#pdfStudioSpatialCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+#pdfStudioSpatialCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
 body>header,body>.quick-filebar,body>main,body>footer{position:relative;z-index:1}
 body>header{background:rgba(255,255,255,.68);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 8px 32px rgba(49,41,103,.07)}
 .brand .logo{background:linear-gradient(145deg,#9572f1,#5e63e9);box-shadow:0 8px 22px rgba(111,91,222,.28)}
@@ -1806,6 +1806,17 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('button,input,t
 scroll();resize();start();
 }catch(e){console.warn('AETHER background fallback:',e);hud.textContent='AETHER · static mode';}
 })();
+</script>
+
+<script id="pdfstudio-clean-quickbar">
+document.addEventListener('DOMContentLoaded',()=>{
+ const bar=document.getElementById('quickFilebar');
+ if(!bar)return;
+ const walker=document.createTreeWalker(bar,NodeFilter.SHOW_TEXT);
+ const remove=[];
+ while(walker.nextNode()){if(walker.currentNode.nodeValue.trim()==='\\n')remove.push(walker.currentNode);}
+ remove.forEach(node=>node.remove());
+});
 </script>
 </body></html>';
 }
