@@ -1197,6 +1197,25 @@ border-color:#ded8f6!important;font-weight:800!important;text-decoration:none!im
 }
 </style>
 
+
+<style id="pdfstudio-mobile-visual-fix">
+/* Keep the spatial layer decorative and never let it compete with the tools. */
+#pdfStudioSpatialCanvas{opacity:.20!important}
+#pdfStudioSpatialHud{top:auto!important;bottom:12px!important;left:12px!important;right:auto!important;opacity:.72;font-size:9px!important;padding:5px 8px!important}
+#pdfStudioZoneRail{opacity:.42}
+.quick-filebar{position:relative;isolation:isolate}
+.quick-file-actions{position:relative;z-index:3}
+.quick-file-name,#chromeOpenHelp{position:relative;z-index:2}
+@media(max-width:600px){
+  #pdfStudioSpatialCanvas{opacity:.12!important}
+  #pdfStudioSpatialHud{bottom:8px!important;left:8px!important;top:auto!important;right:auto!important;opacity:.48;font-size:8px!important}
+  #pdfStudioZoneRail{display:none!important}
+  body{background:#f7f7fc!important}
+  body>main .panel{background:rgba(255,255,255,.97)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
+  .quick-filebar{background:rgba(255,255,255,.97)!important}
+}
+</style>
+
 </head>
 <body>
 <canvas id="pdfStudioSpatialCanvas" aria-hidden="true"></canvas>
@@ -1221,7 +1240,8 @@ border-color:#ded8f6!important;font-weight:800!important;text-decoration:none!im
     <button class="quick-action" id="quickOpenBtn" type="button" disabled>↗ Open file</button>
     <a class="quick-action" id="openChromeBtn" href="#" role="button" aria-label="Open this PDF Studio page in Google Chrome">↗ Open in Chrome</a>
   </div>
-  <div class="quick-file-name" id="quickFileName" aria-live="polite">No file selected</div>\n  <div class="quick-file-name" id="chromeOpenHelp" role="note">Open in Chrome tries to hand this current HTML document to Chrome. Android may block local-file access from embedded previews.</div>
+  <div class="quick-file-name" id="quickFileName" aria-live="polite">No file selected</div>
+  <div class="quick-file-name" id="chromeOpenHelp" role="note">Open in Chrome tries to hand this current HTML document to Chrome. Android may block local-file access from embedded previews.</div>
 </div>
 
 <main>
