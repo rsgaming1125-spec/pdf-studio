@@ -1086,6 +1086,101 @@ border-color:#ded8f6!important;font-weight:800!important;text-decoration:none!im
 #chromeOpenHelp{font-size:11px!important;line-height:1.4!important;color:#8b8da0!important;white-space:normal!important}
 @media(max-width:600px){#openChromeBtn{min-height:40px!important}#chromeOpenHelp{font-size:10px!important}}
 </style>
+
+<style id="ap-assistant-motion-polish">
+/* AP visual refinement: lightweight composited motion, layered surfaces and clearer states. */
+#ap-launcher{
+  isolation:isolate;overflow:visible;
+  background:linear-gradient(118deg,#6846c8 0%,#665bdc 48%,#4d78e8 100%)!important;
+  box-shadow:0 10px 28px rgba(86,70,190,.25),inset 0 1px 0 rgba(255,255,255,.24)!important;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,filter .24s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#ap-launcher:before{
+  content:"";position:absolute;inset:-5px;border-radius:inherit;z-index:-1;
+  border:1px solid rgba(113,91,218,.22);opacity:0;transform:scale(.96);
+  animation:apHalo 3.2s ease-out infinite;pointer-events:none;
+}
+#ap-launcher:hover{transform:translateY(-3px) scale(1.015)!important;filter:saturate(1.08);box-shadow:0 16px 34px rgba(86,70,190,.3),inset 0 1px 0 rgba(255,255,255,.28)!important}
+#ap-launcher:active{transform:scale(.97)!important}
+#ap-launcher .ap-mark{box-shadow:inset 0 1px 0 rgba(255,255,255,.25);letter-spacing:-.5px}
+#ap-launcher .ap-online{box-shadow:0 0 0 3px rgba(77,226,160,.12)}
+#ap-panel{
+  transform-origin:bottom right;
+  border:1px solid rgba(224,220,241,.9)!important;
+  background:linear-gradient(160deg,#fff 0%,#fdfcff 100%)!important;
+  box-shadow:0 28px 90px rgba(35,27,76,.22),0 5px 18px rgba(35,27,76,.08)!important;
+  contain:layout paint;
+}
+#ap-panel>header#ap-head{
+  position:relative!important;overflow:hidden!important;
+  background:linear-gradient(112deg,#6545c1 0%,#7058d6 52%,#4d76df 100%)!important;
+}
+#ap-panel>header#ap-head:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 18%,rgba(255,255,255,.10) 45%,transparent 70%);
+  transform:translateX(-120%);animation:apHeaderShine 7s ease-in-out infinite;
+}
+#ap-avatar{box-shadow:0 5px 14px rgba(34,24,92,.12),inset 0 1px 0 rgba(255,255,255,.3)}
+.ap-headbtn,#ap-memory-toggle,#ap-manage-memory,.ap-chip,#ap-send,#ap-memory-actions button{
+  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.ap-headbtn:hover,.ap-chip:hover,#ap-memory-actions button:hover{transform:translateY(-1px);filter:brightness(.98)}
+.ap-headbtn:active,.ap-chip:active,#ap-send:active,#ap-memory-actions button:active{transform:scale(.96)}
+#ap-privacy{background:linear-gradient(180deg,#fbfaff,#f8f7fc)!important}
+#ap-memory-toggle[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(113,78,202,.04),0 2px 7px rgba(104,75,177,.06)}
+#ap-messages{
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(124,94,210,.045),transparent 48%),
+    linear-gradient(180deg,#fff 0%,#fdfcff 100%)!important;
+  scroll-behavior:smooth;
+}
+.ap-message{animation:apMessageIn .26s cubic-bezier(.2,.75,.25,1) both;transform-origin:bottom left}
+.ap-message.user{transform-origin:bottom right}
+.ap-mini{box-shadow:inset 0 1px 0 rgba(255,255,255,.9);border:1px solid #e8e1f7}
+.ap-bubble{
+  box-shadow:0 2px 7px rgba(39,32,77,.035);
+  transition:box-shadow .2s ease,transform .2s ease;
+}
+.ap-message.user .ap-bubble{
+  background:linear-gradient(125deg,#7050ce 0%,#5d70dc 100%)!important;
+  box-shadow:0 5px 13px rgba(94,83,194,.15);
+}
+#ap-suggestions{background:linear-gradient(180deg,#fff,#fcfbff)!important}
+.ap-chip{background:linear-gradient(180deg,#fff,#faf8ff)!important}
+.ap-chip:hover{border-color:#d8cdf1;background:#f7f3ff!important;box-shadow:0 3px 10px rgba(100,75,170,.07)}
+#ap-compose{background:rgba(255,255,255,.96)!important}
+#ap-input{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease!important}
+#ap-input:focus{border-color:#a99add!important;background:#fff!important;box-shadow:0 0 0 3px rgba(116,83,202,.10)!important}
+#ap-send{background:linear-gradient(135deg,#7653d4,#5578e7)!important;box-shadow:0 5px 13px rgba(94,83,194,.2)}
+#ap-send:hover{transform:translateY(-1px);box-shadow:0 8px 17px rgba(94,83,194,.26)}
+#ap-typing{position:relative;color:#81769d!important;letter-spacing:.1px}
+#ap-typing:after{content:"";display:inline-block;width:19px;height:5px;margin-left:5px;vertical-align:middle;background:radial-gradient(circle,#927fc3 1.5px,transparent 2px) 0 50%/7px 5px repeat-x;animation:apTypingDots .9s steps(3,end) infinite}
+#ap-memory-view{background:linear-gradient(150deg,#fff,#fbfaff)!important}
+#ap-memory-list li{box-shadow:0 2px 8px rgba(37,30,74,.025);transition:border-color .18s ease,transform .18s ease}
+#ap-memory-list li:hover{border-color:#dcd3f1;transform:translateY(-1px)}
+#ap-launcher:focus-visible,#ap-panel button:focus-visible,#ap-input:focus-visible{outline:3px solid rgba(128,105,220,.48)!important;outline-offset:3px}
+@keyframes apHalo{0%{opacity:0;transform:scale(.96)}18%{opacity:.65}72%{opacity:0;transform:scale(1.16)}100%{opacity:0;transform:scale(1.16)}}
+@keyframes apHeaderShine{0%,68%,100%{transform:translateX(-120%)}82%{transform:translateX(120%)}}
+@keyframes apMessageIn{from{opacity:0;transform:translate3d(0,7px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes apTypingDots{0%{background-position:0 50%}100%{background-position:21px 50%}}
+@media(max-width:600px){
+  #ap-panel{box-shadow:0 18px 55px rgba(35,27,76,.2)!important}
+  #ap-launcher{min-height:52px;padding:8px 14px 8px 8px}
+  .ap-bubble{font-size:12px;line-height:1.58}
+}
+@media(hover:none){
+  #ap-launcher:hover,.ap-chip:hover,.ap-headbtn:hover{transform:none;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #ap-launcher:before,#ap-panel>header#ap-head:after,#ap-typing:after{animation:none!important}
+  .ap-message{animation:none!important}
+  #ap-launcher,#ap-panel,.ap-bubble,#ap-send,.ap-chip{transition:none!important}
+  #ap-messages{scroll-behavior:auto!important}
+}
+</style>
+
 </head>
 <body>
 <header>
